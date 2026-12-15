@@ -151,6 +151,11 @@ def main():
     day_before = ymd(today_tw - timedelta(days=2))
 
     previous_snapshot = load_snapshot()
+    # A successful push stores this report date. Skip delayed schedules and retries.
+    if previous_snapshot.get("date") == yesterday:
+        print(f"Report for {yesterday} already sent; skipping.")
+        return
+
     if previous_snapshot.get("date") == day_before:
         previous_fb = previous_snapshot.get("fb_followers")
         previous_ig = previous_snapshot.get("ig_followers")
